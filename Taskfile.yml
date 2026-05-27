@@ -1,0 +1,71 @@
+# https://taskfile.dev
+
+version: '3'
+
+tasks:
+  setup:tools:
+    desc: Initialise the tools sub-module (run once after gonew)
+    run: once
+    status:
+      - test -f tools/go.mod
+    cmds:
+      - mkdir -p tools
+      - "sed 's|TEMPLATE_MODULE_PATH|'$(go list -m)'|g' templates/tools/go.mod.tmpl > tools/go.mod"
+      - cp templates/tools/go.sum tools/go.sum
+      - rm -rf templates
+
+  test:
+    desc: Run tests
+    cmds:
+      - go test ./...
+    deps: [lint]
+  test:single:
+    desc: "Run a single test by name pattern (usage: task test:single -- MyTestName)"
+    cmds:
+      - 'go test -run {{.CLI_ARGS}} -v ./...'
+    deps: [ lint ]
+
+  build:
+    desc: Build the binary
+    vars:
+      BINARY_NAME: goref
+    cmds:
+      - go build -o {{.BINARY_NAME}} .
+    sources:
+      - '**/*.go'
+    generates:
+      - '{{.BINARY_NAME}}'
+    deps: [format, lint]
+
+  format:
+    desc: Auto-format all Go source files
+    cmds:
+      - 'go fmt ./...'
+
+  lint:gosec:
+    desc: Run gosec security scanner
+    deps: [setup:tools]
+    cmds:
+      - '"$(go -C tools tool -n gosec)" ./...'
+
+  lint:staticcheck:
+    desc: Run staticcheck
+    deps: [setup:tools]
+    cmds:
+      - '"$(go -C tools tool -n staticcheck)" ./...'
+
+  lint:golangci:
+    desc: Run golangci-lint
+    deps: [setup:tools]
+    cmds:
+      - '"$(go -C tools tool -n golangci-lint)" run ./...'
+
+  lint:deadcode:
+    desc: Run dead code scanner
+    deps: [setup:tools]
+    cmds:
+      - '"$(go -C tools tool -n deadcode)" -test ./...'
+
+  lint:
+    desc: Run all linters
+    deps: [lint:gosec, lint:staticcheck, lint:golangci, lint:deadcode]

@@ -1,0 +1,3 @@
+# Use golang.org/x/tools/go/packages for symbol lookup
+
+We use `golang.org/x/tools/go/packages` (+ `go/doc` and `go/ast`) as the backend for resolving and documenting Go symbols, rather than shelling out to `go doc`. The `go doc` subprocess returns unstructured text that requires fragile parsing and doesn't expose file locations or AST-level data. `go/packages` gives structured access to the AST, type info, file positions, and doc comments — the same foundation used by `gopls`. The trade-off is additional compile-time dependency and longer initial package load times, which are acceptable for an interactive CLI.
