@@ -51,14 +51,14 @@ Source:
 ## Install
 
 ```sh
-go install github.com/brodo/go-search@latest
+go install github.com/brodo/goref@latest
 ```
 
 Or build from source:
 
 ```sh
-git clone <repo>
-cd go-search
+git clone https://github.com/brodo/goref.git
+cd goref
 go build -o goref .
 ```
 
