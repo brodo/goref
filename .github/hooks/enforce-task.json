@@ -4,7 +4,7 @@
     "preToolUse": [
       {
         "type": "command",
-        "bash": ".github/hooks/enforce-task.sh",
+        "bash": "trout 'go build' 'use task build' '(^|\\s)go test\\s+-run\\s' 'Use `task test:single` instead of `go test -run TestNamePattern ./...`.' 'go test' 'Use `task test`'",
         "cwd": ".",
         "timeoutSec": 10
       }
