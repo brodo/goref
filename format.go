@@ -11,7 +11,7 @@ func printSymbol(info *SymbolInfo) {
 	fmt.Println(indentString(info.Documentation, "  "))
 	fmt.Println("")
 	fmt.Println("Source:")
-	fmt.Printf(indentString(info.Source, "  "))
+	fmt.Print(indentString(info.Source, "  "))
 }
 
 func indentString(s string, indent string) string {
