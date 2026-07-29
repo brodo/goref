@@ -37,6 +37,12 @@ tasks:
       - '{{.BINARY_NAME}}'
     deps: [format, lint]
 
+  install:
+    desc: Install goref to the Go bin directory
+    cmds:
+      - go install .
+    deps: [format, lint]
+
   format:
     desc: Auto-format all Go source files
     cmds:
